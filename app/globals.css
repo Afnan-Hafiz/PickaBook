@@ -1,0 +1,152 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+
+@layer base {
+  :root {
+    /* PickaBook Light Theme — warm cream palette */
+    --background: 46 60% 97%;
+    --foreground: 25 15% 15%;
+
+    --card: 44 50% 96%;
+    --card-foreground: 25 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 15% 15%;
+
+    /* Forest green accent */
+    --primary: 142 76% 30%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 46 30% 90%;
+    --secondary-foreground: 25 15% 25%;
+
+    --muted: 46 20% 93%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 46 60% 88%;
+    --accent-foreground: 142 76% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 46 20% 88%;
+    --input: 46 20% 88%;
+    --ring: 142 76% 30%;
+
+    --radius: 0.75rem;
+
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-merriweather: 'Merriweather', Georgia, serif;
+  }
+
+  .dark {
+    --background: 25 15% 10%;
+    --foreground: 46 30% 92%;
+
+    --card: 25 15% 13%;
+    --card-foreground: 46 30% 92%;
+
+    --popover: 25 15% 12%;
+    --popover-foreground: 46 30% 92%;
+
+    --primary: 142 60% 45%;
+    --primary-foreground: 25 15% 10%;
+
+    --secondary: 25 10% 20%;
+    --secondary-foreground: 46 30% 85%;
+
+    --muted: 25 10% 18%;
+    --muted-foreground: 46 15% 55%;
+
+    --accent: 25 10% 22%;
+    --accent-foreground: 142 60% 55%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 10% 22%;
+    --input: 25 10% 22%;
+    --ring: 142 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Focus visible outline */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary rounded-sm;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+}
+
+@layer components {
+  /* Book card hover effect */
+  .book-card {
+    @apply transition-all duration-200 ease-out;
+  }
+  .book-card:hover {
+    @apply -translate-y-1 shadow-lg;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  /* Star rating */
+  .star-filled {
+    @apply text-amber-400 fill-amber-400;
+  }
+  .star-empty {
+    @apply text-muted-foreground/40;
+  }
+  .star-btn {
+    @apply transition-transform duration-100;
+  }
+  .star-btn:hover {
+    @apply scale-110;
+  }
+}

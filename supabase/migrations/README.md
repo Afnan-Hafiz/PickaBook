@@ -1,0 +1,2 @@
+-- Copy the migration SQL from scratch/migration.sql and run in Supabase SQL editor
+-- This file is intentionally empty — see supabase/seed.sql for sample data
