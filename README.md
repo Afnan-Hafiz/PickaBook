@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/splash-logo.png" alt="PickaBook Logo" width="220" />
+</p>
+
 # PickaBook
 
 A cloud-based digital library where users can discover, organize, rate, download, and send digital books to email or Kindle devices.
