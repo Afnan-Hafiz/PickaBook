@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/splash-logo.png" alt="PickaBook Logo" width="220" />
+  <img src="public/readme-logo.png" alt="PickaBook Logo" width="220" />
 </p>
 
 # PickaBook
